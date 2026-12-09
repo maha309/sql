@@ -1,0 +1,41 @@
+INSERT INTO Department VALUES
+(1, 'IT'),
+(2, 'HR'),
+(3, 'Finance'),
+(4, 'Sales');
+
+INSERT INTO Employee VALUES
+(101, 'Arun', 50000, 1, NULL),
+(102, 'Priya', 60000, 1, 101),
+(103, 'Rahul', 45000, 2, NULL),
+(104, 'Divya', 70000, 3, NULL),
+(105, 'Karthik', 55000, 2, 103),
+(106, 'Sneha', 80000, 3, 104),
+(107, 'Vijay', 40000, 1, 101);
+
+1. Find the second-highest salary
+SELECT MAX(salary)
+FROM Employee
+WHERE salary < (
+    SELECT MAX(salary)
+    FROM Employee
+);
+
+2. Find employees earning more than the average salary
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM Employee
+);
+
+3. Find the highest-paid employee in each department
+SELECT dept_id, MAX(salary) AS highest_salary
+FROM Employee
+GROUP BY dept_id;
+
+4. Display employee names with department names
+SELECT e.emp_name, d.dept_name
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id = d.dept_id;
